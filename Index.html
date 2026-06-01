@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #0f0f0f;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(90deg, #111, #222);
+}
+
+header h1 {
+    margin: 0;
+    color: gold;
+    font-size: 28px;
+}
+
+header p {
+    color: #aaa;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #000;
+    padding: 10px;
+}
+
+nav button {
+    background: #1f1f1f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: gold;
+    color: black;
+}
+
+.container {
+    padding: 20px;
+}
+
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+.price {
+    color: gold;
+}
+
+.card {
+    background: #1a1a1a;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ My Premium Menu</h1>
+    <p>Fresh • Fast • Delicious</p>
+</header>
+
+<nav>
+    <button onclick="show('drinks')">Drinks</button>
+    <button onclick="show('food')">Food</button>
+    <button onclick="show('pizza')">Pizza</button>
+    <button onclick="show('dessert')">Dessert</button>
+</nav>
+
+<div class="container">
+
+<div id="drinks" class="section active">
+    <h2>🥤 Drinks</h2>
+    <div class="card">
+        <div class="item"><span>Water</span><span class="price">2€</span></div>
+        <div class="item"><span>Coca Cola</span><span class="price">3€</span></div>
+        <div class="item"><span>Espresso</span><span class="price">2.5€</span></div>
+    </div>
+</div>
+
+<div id="food" class="section">
+    <h2>🍔 Food</h2>
+    <div class="card">
+        <div class="item"><span>Burger</span><span class="price">6€</span></div>
+        <div class="item"><span>Sandwich</span><span class="price">5€</span></div>
+    </div>
+</div>
+
+<div id="pizza" class="section">
+    <h2>🍕 Pizza</h2>
+    <div class="card">
+        <div class="item"><span>Margherita</span><span class="price">7€</span></div>
+        <div class="item"><span>4 Seasons</span><span class="price">9€</span></div>
+    </div>
+</div>
+
+<div id="dessert" class="section">
+    <h2>🍰 Dessert</h2>
+    <div class="card">
+        <div class="item"><span>Ice Cream</span><span class="price">4€</span></div>
+        <div class="item"><span>Cake</span><span class="price">5€</span></div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
